@@ -1,4 +1,23 @@
-# dsh-md-studio v1.3.14 — DSH 0.2.2-rc.5 Compatibility Verification
+# dsh-md-studio — DSH compatibility
+
+## v1.3.18 — DSH 0.3.0-rc.4
+
+**Date**: 2026-12-18  
+**Plugin Version**: 1.3.18  
+**DSH Kernel**: 0.3.0-rc.4（`Runtime.getVersion`）  
+**Declared Support**: `>=0.3.0-rc.4 <0.4.0-0`
+
+`^0.2.2-rc.5` / `<0.3.0-0` 不包含任何 `0.3.0` 预发布版本，所以 1.3.17 在本内核上会被直接拒绝。1.3.18 把下限改成实测版本 `0.3.0-rc.4`。
+
+对照本安装的升级指南（从离开 `0.2.2-rc.5` 到 `0.3.0-rc.4`）后，插件实际用到的面没有改调用方式：
+
+- `sidebar.right.tab.document` 仍按 key `@deepseek-ai/dsh-client-ui-sidebar-documentpreview/markdown` 替换官方 Markdown 正文；正文仍收到 `{ kind: 'text', text, ... }`。
+- `ctx.skills.registerProvider(factory)`、`ctx.systemPrompt.section({ name, order, text })`、`ctx.webServer.register({ kind, path, handler })` 与 0.3.0-rc.4 的服务契约一致。WebServer 路由默认 `auth: 'required'` 在 0.2.2-rc.5 已经生效，本次不改。
+- 客户端运行在 React 19.3；本包只 `import 'react'` 且构建时 external，未使用已删除的 `ReactDOM.render` / `findDOMNode` 等 API。peer 改为 `react@^19.3.1`。
+
+0.2.x 不再在 `engines.dsh` 中声明。下面的 0.2.2-rc.5 记录只保留为当时的验证，不表示 1.3.18 仍支持该内核。
+
+## v1.3.14 — DSH 0.2.2-rc.5 Compatibility Verification
 
 **Date**: 2026-11-21  
 **Plugin Version**: 1.3.14  
@@ -142,8 +161,9 @@ After installation, **restart DSH completely** (not just refresh) to activate th
 | 0.2.1       | ❌ Not advertised | Never verified |
 | 0.2.2-rc.3  | ❌ Not advertised | Development reference only, not a verified baseline |
 | 0.2.2-rc.4  | ❌ Not advertised | Never verified |
-| 0.2.2-rc.5  | ✅ Verified | Declared minimum, re-tested 2026-11-21 on v1.3.14 |
-| 0.3.0+      | ❌ Not supported | Breaking changes expected |
+| 0.2.2-rc.5  | historical only | Verified for 1.3.14; 1.3.18 no longer declares 0.2.x |
+| 0.3.0-rc.4  | declared | Lower bound of 1.3.18 (`>=0.3.0-rc.4 <0.4.0-0`) |
+| 0.4.0+      | ❌ Not supported | Upper bound excludes the next major |
 
 ---
 

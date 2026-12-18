@@ -16,7 +16,7 @@ DSH 最完整的 Markdown 渲染插件。接管右侧文件预览 + 对话消息
 [![Awesome DSH Plugin](https://awesome-dsh-plugin.com/badge.svg)](https://awesome-dsh-plugin.com)
 [![GitHub release](https://img.shields.io/github/v/release/BioAIEvolu/dsh-md-studio)](https://github.com/BioAIEvolu/dsh-md-studio/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.2.2--rc.5-blue)](https://github.com/deepseek-ai/deepseek-harness)
+[![DSH](https://img.shields.io/badge/DeepSeek%20Harness-0.3.0--rc.4-blue)](https://github.com/deepseek-ai/deepseek-harness)
 [![English](https://img.shields.io/badge/docs-English-green)](README.en.md)
 [![Issues](https://img.shields.io/github/issues/BioAIEvolu/dsh-md-studio?style=flat-square)](https://github.com/BioAIEvolu/dsh-md-studio/issues)
 [![Discussions](https://img.shields.io/github/discussions/BioAIEvolu/dsh-md-studio?style=flat-square)](https://github.com/BioAIEvolu/dsh-md-studio/discussions)
@@ -76,7 +76,7 @@ DeepSeek Harness 的右侧文件预览很好用，但 **Mermaid 代码块只会�
 
 ## 🚀 安装
 
-> 需要 DeepSeek Harness `0.2.2-rc.5+`（已在 0.2.2-rc.5 验证，见 [兼容性](#️-兼容性)）
+> 需要 DeepSeek Harness `0.3.0-rc.4+`（声明范围 `>=0.3.0-rc.4 <0.4.0-0`，见 [兼容性](#️-兼容性)）
 
 **方式一 · 可视化插件市场（dshmarket）**
 在 DSH 设置 → 插件 → 市场中搜索 `dsh-md-studio`。
@@ -146,7 +146,7 @@ flowchart LR
 
 ## ⚠️ 兼容性
 
-- 适配 **DSH `0.2.2-rc.5`**（已在 0.2.2-rc.5 实测验证）（`engines.dsh: >=0.2.2-rc.5 <0.3.0-0`）；其他版本未验证，升级 DSH 后如插槽 API 变更请提 issue
+- 适配 **DSH `0.3.0-rc.4`**（`engines.dsh: >=0.3.0-rc.4 <0.4.0-0`）。0.2.x 不再声明支持。升级到 0.4 后如插槽 API 变更请提 issue
 - 文档上限 200 万字符；单图 5 万字符 / 2000 行 / 2000 边
 - Mermaid 输出经净化：图表内的交互点击、外部图片引用会被禁用
 

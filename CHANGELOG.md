@@ -2,6 +2,14 @@
 
 本项目所有显著变更都记录在此文件中。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本遵循语义化版本。
 
+## [1.3.18] - 2026-12-18
+
+### 变更
+
+- **适配 DSH `0.3.0-rc.4`**：`engines.dsh` 由 `>=0.2.2-rc.5 <0.3.0-0` 改为 `>=0.3.0-rc.4 <0.4.0-0`。`0.3.0-rc.4` 的预发布号参与 SemVer 比较，旧上限会直接拒绝本版本。
+- 客户端 `react` peer 收为 `^19.3.1`（DSH 0.2.3-alpha.2 起 Web/Desktop 只提供 React 19；本插件仍把 `react` 标为 external，不打包第二份 React）。
+- 对照 0.2.2-rc.5 → 0.3.0-rc.4 升级指南：`sidebar.right.tab.document` 的 markdown 键、`content.kind === 'text'`、`ctx.skills.registerProvider`、`ctx.systemPrompt.section` 与当前内核一致，渲染代码无需改接口。
+
 ## [1.3.17] - 2026-12-10
 
 ### 变更

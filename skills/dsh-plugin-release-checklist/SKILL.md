@@ -273,7 +273,7 @@ for (const a of [{ version: '<版本>', publishTimestamp: <npm时间戳> }]) {
     version: a.version,
     publishTimestamp: a.publishTimestamp,
     source: { type: 'npm', registry: 'https://registry.npmjs.org/' },
-    engines: { dsh: '>=0.2.2-rc.5 <0.3.0-0' },  // 必须与 package.json 逐字一致
+    engines: { dsh: '>=0.3.0-rc.4 <0.4.0-0' },  // 必须与 package.json 逐字一致
   });
 }
 plugin.versions.sort((x, y) => y.publishTimestamp - x.publishTimestamp);
